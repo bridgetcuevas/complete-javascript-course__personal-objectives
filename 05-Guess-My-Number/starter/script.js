@@ -1,20 +1,18 @@
 'use strict';
 
-// console.log(document.querySelector('.message').textContent);
-
-// document.querySelector('.message').textContent = '🕺 Correct Number!';
-
-// console.log(document.querySelector('.message').textContent);
-
-// document.querySelector('.number').textContent = 13;
-// document.querySelector('.score').textContent = 10;
-
-// document.querySelector('.guess').value = 23;
-// console.log(document.querySelector('.guess').value)
-
 let secretNumber = Math.trunc(Math.random()*20) + 1;
 let score = 20
 let highScore = 0;
+
+const setText = (className, text) => {
+    document.querySelector(className).textContent = text;
+}
+
+const setStyles = (backgroundColor, numberWidth) => {
+    document.querySelector('body').style.backgroundColor = backgroundColor;
+    document.querySelector('.number').style.width = numberWidth;
+}
+
 
 document.querySelector('.check')
     .addEventListener(
@@ -23,38 +21,32 @@ document.querySelector('.check')
             const guess = Number(document.querySelector('.guess').value);
 
             if (!guess) {
-                document.querySelector('.message').textContent = '🚩 No Number!';
-            } else if (guess === secretNumber) {
-                document.querySelector('.message').textContent = '🕺 Correct Number!';
-                document.querySelector('.number').textContent = secretNumber
+                setText('.message', '🚩 No Number!');
 
-                document.querySelector('body').style.backgroundColor = '#60b347';
-                document.querySelector('.number').style.width = '30rem';
+            } else if (guess === secretNumber) {
+                setText('.message', '🕺 Correct Number!');
+                setText('.number', secretNumber);
+
+                setStyles('#60b347', '30rem')
 
                 if (score > highScore) {
                     highScore = score;
-                    document.querySelector('.highscore').textContent = highScore;
+                    setText('.highscore', highScore);
                 }
-                
-            } else if (guess > secretNumber) {
+            
+            } else if ( guess !== secretNumber) {
                 if (score > 1 ){ 
-                    document.querySelector('.message').textContent = '📈 Too high!';
+                    const wrongAnswerMessage = guess > secretNumber ? '📈 Too high!' : '📉 Too low!';
+
+                    setText('.message',wrongAnswerMessage);
                     score--;
-                    document.querySelector('.score').textContent = score;
+                    setText('.score', score);
+
                 } else { 
-                    document.querySelector('.message').textContent = '🥸 You lost the game!';
-                    document.querySelector('.score').textContent = 0;
+                    setText('.message', '🥸 You lost the game!');
+                    setText('.score', 0);
                 }
-            } else if (guess < secretNumber) {
-                if (score > 1 ) { 
-                    document.querySelector('.message').textContent = '📉 Too Low!';
-                    score--;
-                    document.querySelector('.score').textContent = score;
-                } else { 
-                    document.querySelector('.message').textContent = '🥸 You lost the game!';
-                    document.querySelector('.score').textContent = 0;
-                }
-            }
+            } 
         }
     )
 
@@ -65,12 +57,11 @@ document.querySelector('.check')
                 score = 20;
                 secretNumber = Math.trunc(Math.random()*20) + 1;
 
-                document.querySelector('.message').textContent = 'Start guessing...';
-                document.querySelector('.score').textContent = score;
-                document.querySelector('.number').textContent = '?';
+                setText('.message', 'Start guessing...');
+                setText('.score', score);
+                setText('.number', '?')
                 document.querySelector('.guess').value = '';
 
-                document.querySelector('body').style.backgroundColor = '#222';
-                document.querySelector('.number').style.width = '15rem';
+                setStyles('#222', '15rem')
             }
         )
