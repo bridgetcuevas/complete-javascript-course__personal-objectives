@@ -10,20 +10,38 @@ const score1El = document.getElementById('score--1');
 const current0El = document.getElementById('current--0');
 const current1El = document.getElementById('current--1');
 
-const diceEl = document.querySelector('.dice');
 const btnNew = document.querySelector('.btn--new');
 const btnRoll = document.querySelector('.btn--roll');
 const btnHold = document.querySelector('.btn--hold');
 
-// starting conditions
-score0El.textContent = 0;
-score1El.textContent = 0;
-diceEl.classList.add('hidden');
+const diceEl = document.querySelector('.dice');
 
-const scores = [0, 0];
-let currentScore = 0;
-let activePlayer = 0;
-let playing = true;
+let scores;
+let currentScore;
+let activePlayer;
+let playing;
+
+const init = () => {
+    // starting conditions
+    scores = [0, 0];
+    currentScore = 0;
+    activePlayer = 0;
+    playing = true;
+
+    score0El.textContent = 0;
+    score1El.textContent = 0;
+    current0El.textContent = 0;
+    current1El.textContent = 0;
+
+    player0El.classList.remove('player--winner');
+    player1El.classList.remove('player--winner');
+    player0El.classList.add('player--active');
+    player1El.classList.remove('player--active');
+
+    diceEl.classList.add('hidden');
+}
+
+init();
 
 const switchPlayer = () => {
     document.getElementById(`current--${activePlayer}`).textContent = 0;
@@ -64,7 +82,7 @@ btnHold.addEventListener('click', () => {
         document.getElementById(`score--${activePlayer}`).textContent = scores[activePlayer];
     
         // if score >= 100 ? finish game
-        if(scores[activePlayer] >= 100) {
+        if(scores[activePlayer] >= 20) {
         playing = false;
         diceEl.classList.add('hidden');
         document.querySelector(`.player--${activePlayer}`).classList.add('player--winner');
@@ -76,5 +94,5 @@ btnHold.addEventListener('click', () => {
     }
 })
 
-
-
+// reset game
+btnNew.addEventListener('click', init)
