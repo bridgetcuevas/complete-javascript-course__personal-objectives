@@ -12,8 +12,9 @@
 // document.querySelector('.guess').value = 23;
 // console.log(document.querySelector('.guess').value)
 
-const secretNumber = Math.trunc(Math.random()*20) + 1
+let secretNumber = Math.trunc(Math.random()*20) + 1;
 let score = 20
+let highScore = 0;
 
 document.querySelector('.check')
     .addEventListener(
@@ -29,6 +30,12 @@ document.querySelector('.check')
 
                 document.querySelector('body').style.backgroundColor = '#60b347';
                 document.querySelector('.number').style.width = '30rem';
+
+                if (score > highScore) {
+                    highScore = score;
+                    document.querySelector('.highscore').textContent = highScore;
+                }
+                
             } else if (guess > secretNumber) {
                 if (score > 1 ){ 
                     document.querySelector('.message').textContent = '📈 Too high!';
@@ -50,3 +57,20 @@ document.querySelector('.check')
             }
         }
     )
+
+    document.querySelector('.again')
+        .addEventListener(
+            'click', 
+            () => {
+                score = 20;
+                secretNumber = Math.trunc(Math.random()*20) + 1;
+
+                document.querySelector('.message').textContent = 'Start guessing...';
+                document.querySelector('.score').textContent = score;
+                document.querySelector('.number').textContent = '?';
+                document.querySelector('.guess').value = '';
+
+                document.querySelector('body').style.backgroundColor = '#222';
+                document.querySelector('.number').style.width = '15rem';
+            }
+        )
